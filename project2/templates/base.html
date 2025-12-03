@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}系统管理{% endblock %}</title>
+    <!-- 引入layui CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='layui-v2.13.2/layui/css/layui.css') }}">
+    <!-- 引入echarts库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    {% block css %}{% endblock %}
+</head>
+<body>
+    <div class="layui-layout layui-layout-admin">
+        <!-- 头部区域 -->
+        <div class="layui-header">
+            <div class="layui-logo">政企智能舆情分析报告生成智能体应用系统</div>
+            <ul class="layui-nav layui-layout-left">
+                <li class="layui-nav-item layui-this"><a href="{{ url_for('main.index') }}">首页</a></li>
+                <li class="layui-nav-item"><a href="#">数据报表</a></li>
+                <li class="layui-nav-item"><a href="#">最新报告</a></li>
+                {% if session.get('role') == 'admin' %}
+                <li class="layui-nav-item"><a href="{{ url_for('user.user_list') }}">用户管理</a></li>
+                <li class="layui-nav-item"><a href="{{ url_for('settings.system_settings') }}">系统设置</a></li>
+                {% endif %}
+            </ul>
+            <ul class="layui-nav layui-layout-right">
+                {% if session.get('user_id') %}
+                <li class="layui-nav-item">
+                    <a href="javascript:;">
+                        <img src="https://tva1.sinaimg.cn/crop.0.0.118.118.180/5db11ff4gw1e77d3nqrv8j203b03cweg.jpg" class="layui-nav-img">
+                        {{ session.get('username') }}
+                    </a>
+                    <dl class="layui-nav-child">
+                        <dd><a href="#">个人资料</a></dd>
+                        <dd><a href="#">设置</a></dd>
+                        <dd><a href="{{ url_for('auth.logout') }}">退出</a></dd>
+                    </dl>
+                </li>
+                {% else %}
+                <li class="layui-nav-item"><a href="{{ url_for('auth.login') }}">登录</a></li>
+                {% endif %}
+            </ul>
+        </div>
+        
+        <!-- 侧边栏 -->
+        <div class="layui-side layui-bg-black">
+            <div class="layui-side-scroll">
+                <ul class="layui-nav layui-nav-tree" lay-filter="test">
+                    <li class="layui-nav-item layui-nav-itemed">
+                        <a href="javascript:;">系统管理</a>
+                        <dl class="layui-nav-child">
+                            <dd class="layui-this"><a href="{{ url_for('main.index') }}">首页</a></dd>
+                            <dd><a href="{{ url_for('user.user_list') }}">用户管理</a></dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 内容区域 -->
+        <div class="layui-body">
+            <div style="padding: 15px;">
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+        
+        <!-- 底部 -->
+        <div class="layui-footer">
+            系统管理 © 2024
+        </div>
+    </div>
+    
+    <!-- 引入layui JS -->
+    <script src="{{ url_for('static', filename='layui-v2.13.2/layui/layui.js') }}"></script>
+    {% block js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Production dependencies
+-r base.txt
+
+# Production-specific packages
+gunicorn==21.2.0
+# Add any other production-only dependencies here

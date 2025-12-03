@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}系统设置{% endblock %}
+{% block content %}
+    <div class="layui-container-fluid">
+        <div class="layui-row">
+            <div class="layui-col-md12">
+                <div class="layui-card">
+                    <div class="layui-card-header">
+                        <div class="layui-row">
+                            <div class="layui-col-md6">系统设置</div>
+                        </div>
+                    </div>
+                    <div class="layui-card-body">
+                        <form class="layui-form" lay-filter="systemForm" style="padding: 20px;">
+                            <div class="layui-form-item">
+                                <label class="layui-form-label">应用名称</label>
+                                <div class="layui-input-block">
+                                    <input type="text" name="app_name" placeholder="请输入应用名称" autocomplete="off" class="layui-input" value="政企智能舆情分析报告生成智能体应用系统">
+                                </div>
+                            </div>
+                            <div class="layui-form-item">
+                                <label class="layui-form-label">LOGO设置</label>
+                                <div class="layui-input-block">
+                                    <button type="button" class="layui-btn layui-btn-primary" id="uploadLogo">
+                                        <i class="layui-icon layui-icon-upload"></i> 上传LOGO
+                                    </button>
+                                    <div class="layui-upload-list" style="margin-top: 10px;">
+                                        <img class="layui-upload-img" id="logoPreview" style="width: 100px; height: 100px; border: 1px solid #eee;">
+                                        <p id="demoText"></p>
+                                    </div>
+                                    <input type="hidden" name="logo_url">
+                                </div>
+                            </div>
+                            <div class="layui-form-item">
+                                <div class="layui-input-block">
+                                    <button class="layui-btn" lay-submit lay-filter="submitSystem">保存设置</button>
+                                    <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        layui.use(['form', 'layer', 'upload', 'jquery'], function(){
+            var form = layui.form;
+            var layer = layui.layer;
+            var upload = layui.upload;
+            var $ = layui.jquery;
+            
+            // 上传LOGO
+            var uploadInst = upload.render({
+                elem: '#uploadLogo',
+                url: '/api/v1/upload/',
+                before: function(obj){
+                    // 预读本地文件示例，不支持ie8
+                    obj.preview(function(index, file, result){
+                        $('#logoPreview').attr('src', result); //图片链接（base64）
+                    });
+                },
+                done: function(res){ //res即为服务端返回的json
+                    if(res.success){
+                        // 上传成功，保存图片URL到隐藏字段
+                        $('input[name=logo_url]').val(res.data.url);
+                        layer.msg('上传成功');
+                    } else {
+                        // 上传失败
+                        return layer.msg('上传失败：' + res.message);
+                    }
+                },
+                error: function(){ //演示失败状态，并实现重传
+                    var demoText = $('#demoText');
+                    demoText.html('<span style="color: #FF5722;">上传失败</span> <a class="layui-btn layui-btn-xs demo-reload">重试</a>');
+                    demoText.find('.demo-reload').on('click', function(){
+                        uploadInst.upload();
+                    });
+                }
+            });
+            
+            // 表单提交事件
+            form.on('submit(submitSystem)', function(data){
+                var systemData = data.field;
+                
+                // 发送请求
+                $.ajax({
+                    url: '/api/v1/system/settings',
+                    type: 'PUT',
+                    contentType: 'application/json',
+                    data: JSON.stringify(systemData),
+                    success: function(res){
+                        if(res.success){
+                            layer.msg('保存成功');
+                        } else {
+                            layer.msg('保存失败：' + res.message);
+                        }
+                    },
+                    error: function(){
+                        layer.msg('保存失败');
+                    }
+                });
+                return false;
+            });
+        });
+    </script>
+{% endblock %}

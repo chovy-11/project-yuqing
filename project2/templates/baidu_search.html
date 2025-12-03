@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百度搜索爬虫演示</title>
+    <!-- 引入layui CSS -->
+    <link rel="stylesheet" href="/static/layui-v2.13.2/layui/css/layui.css">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+        .search-form {
+            margin-bottom: 30px;
+        }
+        .search-input {
+            width: 70%;
+            margin-right: 10px;
+        }
+        .search-result {
+            margin-top: 20px;
+        }
+        .result-item {
+            padding: 15px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        .result-title {
+            font-size: 18px;
+            color: #333;
+            text-decoration: none;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .result-title:hover {
+            color: #1E9FFF;
+        }
+        .result-url {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+            word-break: break-all;
+        }
+        .result-summary {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+        .loading {
+            text-align: center;
+            padding: 50px 0;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 30px;">百度搜索爬虫演示</h2>
+        
+        <div class="search-form">
+            <div class="layui-input-inline search-input">
+                <input type="text" id="keyword" placeholder="请输入搜索关键词" class="layui-input">
+            </div>
+            <div class="layui-input-inline">
+                <select id="page" class="layui-select">
+                    <option value="1">第1页</option>
+                    <option value="2">第2页</option>
+                    <option value="3">第3页</option>
+                </select>
+            </div>
+            <button id="search-btn" class="layui-btn layui-btn-primary">搜索</button>
+        </div>
+        
+        <div class="loading">
+            <i class="layui-icon layui-anim layui-anim-rotate layui-anim-loop" style="font-size: 36px; color: #1E9FFF;">&#xe63d;</i>
+            <p style="margin-top: 10px;">正在搜索中...</p>
+        </div>
+        
+        <div id="search-result" class="search-result"></div>
+    </div>
+
+    <!-- 引入jQuery -->
+    <script src="https://cdn.staticfile.org/jquery/3.4.1/jquery.min.js"></script>
+    <!-- 引入layui JS -->
+    <script src="/static/layui-v2.13.2/layui/layui.js"></script>
+    
+    <script>
+        // 初始化layui
+        layui.use(['layer', 'form'], function() {
+            var layer = layui.layer;
+            var form = layui.form;
+        });
+        
+        // 搜索按钮点击事件
+        $('#search-btn').click(function() {
+            var keyword = $('#keyword').val().trim();
+            var page = $('#page').val();
+            
+            if (!keyword) {
+                layer.msg('请输入搜索关键词', {icon: 5});
+                return;
+            }
+            
+            // 显示加载状态
+            $('.loading').show();
+            $('#search-result').hide();
+            
+            // 调用搜索API
+            $.ajax({
+                url: '/api/v1/search',
+                type: 'POST',
+                dataType: 'json',
+                contentType: 'application/json',
+                data: JSON.stringify({keyword: keyword, page: page}),
+                success: function(data) {
+                    // 隐藏加载状态
+                    $('.loading').hide();
+                    $('#search-result').show();
+                    
+                    if (data.success) {
+                        // 显示搜索结果
+                        showResults(data.data);
+                    } else {
+                        layer.msg('搜索失败: ' + data.message, {icon: 5});
+                    }
+                },
+                error: function(xhr, status, error) {
+                    // 隐藏加载状态
+                    $('.loading').hide();
+                    $('#search-result').show();
+                    
+                    layer.msg('搜索失败: ' + error, {icon: 5});
+                }
+            });
+        });
+        
+        // 显示搜索结果
+        function showResults(data) {
+            var results = data.results;
+            var html = '';
+            
+            if (results.length > 0) {
+                html += '<p style="margin-bottom: 20px;">搜索关键词: <strong>' + data.keyword + '</strong>，第 ' + data.page + ' 页，共找到 ' + results.length + ' 条结果</p>';
+                
+                for (var i = 0; i < results.length; i++) {
+                    var result = results[i];
+                    html += '<div class="result-item">';
+                    html += '<a href="' + result.url + '" class="result-title" target="_blank">' + (i + 1) + '. ' + result.title + '</a>';
+                    html += '<span class="result-url">' + result.url + '</span>';
+                    if (result.summary) {
+                        html += '<p class="result-summary">' + result.summary + '</p>';
+                    }
+                    if (result.source) {
+                        html += '<p style="font-size: 12px; color: #999; margin-top: 5px;">来源: ' + result.source + '</p>';
+                    }
+                    html += '</div>';
+                }
+            } else {
+                html += '<div style="text-align: center; padding: 50px 0; color: #999;">';
+                html += '<i class="layui-icon" style="font-size: 48px; margin-bottom: 10px;">&#xe62b;</i>';
+                html += '<p>未找到任何结果</p>';
+                html += '</div>';
+            }
+            
+            $('#search-result').html(html);
+        }
+        
+        // 回车键搜索
+        $('#keyword').keypress(function(e) {
+            if (e.which == 13) {
+                $('#search-btn').click();
+            }
+        });
+    </script>
+</body>
+</html>

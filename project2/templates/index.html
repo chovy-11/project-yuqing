@@ -1,0 +1,402 @@
+{% extends "base.html" %}
+{% block title %}舆情系统管理平台{% endblock %}
+{% block css %}
+    <style>
+        .dashboard-header {
+            background-color: #009688;
+            color: white;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .dashboard-header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .data-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .data-card .title {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .data-card .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+        }
+        .data-card .change {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .data-card .increase {
+            color: #5FB878;
+        }
+        .data-card .decrease {
+            color: #FF5722;
+        }
+        .chart-container {
+            height: 300px;
+            width: 100%;
+        }
+        .hot-topic-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .hot-topic-item:last-child {
+            border-bottom: none;
+        }
+        .hot-topic-rank {
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            text-align: center;
+            border-radius: 50%;
+            background-color: #1E9FFF;
+            color: white;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        .hot-topic-title {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+        }
+        .hot-topic-trend {
+            font-size: 12px;
+            color: #5FB878;
+        }
+        .warning-box {
+            background-color: #FFF7E6;
+            border-left: 4px solid #FFB800;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .warning-title {
+            font-weight: bold;
+            color: #E6A23C;
+            margin-bottom: 10px;
+        }
+        .warning-content {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <!-- 顶部数据概览 -->
+    <div class="dashboard-header">
+        <h2>数据概览</h2>
+        <p>实时监控和分析全网舆情数据</p>
+    </div>
+
+    <!-- 关键数据指标卡片 -->
+    <div class="layui-row layui-col-space15">
+        <div class="layui-col-md3">
+            <div class="data-card">
+                <div class="title">舆情总量</div>
+                <div class="value">1,284,532</div>
+                <div class="change increase">
+                    <i class="layui-icon layui-icon-up"></i> 1.5% 较昨日
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md3">
+            <div class="data-card">
+                <div class="title">热点话题</div>
+                <div class="value">248</div>
+                <div class="change increase">
+                    <i class="layui-icon layui-icon-up"></i> 8.1% 较昨日
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md3">
+            <div class="data-card">
+                <div class="title">负面舆情</div>
+                <div class="value">1,532</div>
+                <div class="change increase">
+                    <i class="layui-icon layui-icon-up"></i> 1.2% 较昨日
+                </div>
+            </div>
+        </div>
+        <div class="layui-col-md3">
+            <div class="data-card">
+                <div class="title">预警事件</div>
+                <div class="value">12</div>
+                <div class="change decrease">
+                    <i class="layui-icon layui-icon-down"></i> 20% 较昨日
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要图表区域 -->
+    <div class="layui-row layui-col-space15" style="margin-top: 15px;">
+        <!-- 舆情趋势分析 -->
+        <div class="layui-col-md8">
+            <div class="layui-card">
+                <div class="layui-card-header">
+                    舆情趋势分析
+                    <span class="layui-badge layui-bg-blue" style="margin-left: 10px;">日</span>
+                    <span class="layui-badge layui-bg-gray">周</span>
+                    <span class="layui-badge layui-bg-gray">月</span>
+                </div>
+                <div class="layui-card-body">
+                    <div id="trend-chart" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 情感倾向分布 -->
+        <div class="layui-col-md4">
+            <div class="layui-card">
+                <div class="layui-card-header">情感倾向分布</div>
+                <div class="layui-card-body">
+                    <div id="sentiment-chart" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 热点话题和来源分布 -->
+    <div class="layui-row layui-col-space15" style="margin-top: 15px;">
+        <!-- 热点话题排行 -->
+        <div class="layui-col-md6">
+            <div class="layui-card">
+                <div class="layui-card-header">热点话题排行</div>
+                <div class="layui-card-body">
+                    <div class="hot-topic-item">
+                        <div class="hot-topic-rank">1</div>
+                        <div class="hot-topic-title">城市交通综合治理政策解读</div>
+                        <div class="hot-topic-trend">98.5 <i class="layui-icon layui-icon-up"></i></div>
+                    </div>
+                    <div class="hot-topic-item">
+                        <div class="hot-topic-rank" style="background-color: #2F4056;">2</div>
+                        <div class="hot-topic-title">2023年度财政预算公开</div>
+                        <div class="hot-topic-trend">92.3 <i class="layui-icon layui-icon-up"></i></div>
+                    </div>
+                    <div class="hot-topic-item">
+                        <div class="hot-topic-rank" style="background-color: #8391A7;">3</div>
+                        <div class="hot-topic-title">公共卫生服务体系建设</div>
+                        <div class="hot-topic-trend">87.9 <i class="layui-icon layui-icon-down"></i></div>
+                    </div>
+                    <div class="hot-topic-item">
+                        <div class="hot-topic-rank">4</div>
+                        <div class="hot-topic-title">教育资源均衡化改革</div>
+                        <div class="hot-topic-trend">82.6 <i class="layui-icon layui-icon-up"></i></div>
+                    </div>
+                    <div class="hot-topic-item">
+                        <div class="hot-topic-rank">5</div>
+                        <div class="hot-topic-title">环境保护新政策实施</div>
+                        <div class="hot-topic-trend">78.4 <i class="layui-icon layui-icon-down"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 舆情来源分布 -->
+        <div class="layui-col-md4">
+            <div class="layui-card">
+                <div class="layui-card-header">舆情来源分布</div>
+                <div class="layui-card-body">
+                    <div id="source-chart" class="chart-container"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 预警提示 -->
+        <div class="layui-col-md2">
+            <div class="warning-box">
+                <div class="warning-title">预警提示</div>
+                <div class="warning-content">
+                    <p>检测到"环境保护新政策实施"话题负面情绪激增，建议重点关注。</p>
+                    <a href="#" style="color: #E6A23C; font-size: 12px; text-decoration: underline;">查看详情</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+    <script>
+        layui.use(['element', 'layer'], function(){  // 只加载layui内置模块
+            var element = layui.element;
+            var layer = layui.layer;
+            var $ = layui.$;
+            
+            // echarts是独立库，直接使用即可
+            
+            // 舆情趋势分析图表
+            var trendChart = echarts.init(document.getElementById('trend-chart'));
+            var trendOption = {
+                tooltip: {
+                    trigger: 'axis'
+                },
+                legend: {
+                    data: ['舆情总量', '正面舆情', '负面舆情'],
+                    top: 0
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    boundaryGap: false,
+                    data: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00']
+                },
+                yAxis: {
+                    type: 'value'
+                },
+                series: [
+                    {
+                        name: '舆情总量',
+                        type: 'line',
+                        data: [35000, 32000, 38000, 36000, 42000, 39000, 45000],
+                        smooth: true,
+                        lineStyle: {
+                            width: 3,
+                            color: '#1E9FFF'
+                        },
+                        areaStyle: {
+                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                                {offset: 0, color: 'rgba(30, 159, 255, 0.3)'},
+                                {offset: 1, color: 'rgba(30, 159, 255, 0.05)'}
+                            ])
+                        },
+                        symbol: 'none'
+                    },
+                    {
+                        name: '正面舆情',
+                        type: 'line',
+                        data: [28000, 26000, 31000, 29000, 34000, 32000, 37000],
+                        smooth: true,
+                        lineStyle: {
+                            width: 2,
+                            color: '#5FB878'
+                        },
+                        symbol: 'none'
+                    },
+                    {
+                        name: '负面舆情',
+                        type: 'line',
+                        data: [7000, 6000, 7000, 7000, 8000, 7000, 8000],
+                        smooth: true,
+                        lineStyle: {
+                            width: 2,
+                            color: '#FF5722'
+                        },
+                        symbol: 'none'
+                    }
+                ]
+            };
+            trendChart.setOption(trendOption);
+            
+            // 情感倾向分布图表
+            var sentimentChart = echarts.init(document.getElementById('sentiment-chart'));
+            var sentimentOption = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                legend: {
+                    orient: 'vertical',
+                    right: 10,
+                    top: 'center'
+                },
+                series: [
+                    {
+                        name: '情感倾向',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        avoidLabelOverlap: false,
+                        itemStyle: {
+                            borderRadius: 10,
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        },
+                        label: {
+                            show: false,
+                            position: 'center'
+                        },
+                        emphasis: {
+                            label: {
+                                show: true,
+                                fontSize: '20',
+                                fontWeight: 'bold'
+                            }
+                        },
+                        labelLine: {
+                            show: false
+                        },
+                        data: [
+                            {value: 75, name: '正面', itemStyle: {color: '#5FB878'}},
+                            {value: 20, name: '中性', itemStyle: {color: '#FFB800'}},
+                            {value: 5, name: '负面', itemStyle: {color: '#FF5722'}}
+                        ]
+                    }
+                ]
+            };
+            sentimentChart.setOption(sentimentOption);
+            
+            // 舆情来源分布图表
+            var sourceChart = echarts.init(document.getElementById('source-chart'));
+            var sourceOption = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                series: [
+                    {
+                        name: '舆情来源',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        avoidLabelOverlap: false,
+                        itemStyle: {
+                            borderRadius: 10,
+                            borderColor: '#fff',
+                            borderWidth: 2
+                        },
+                        label: {
+                            show: true,
+                            formatter: '{b}: {d}%'
+                        },
+                        emphasis: {
+                            label: {
+                                show: true,
+                                fontSize: '14',
+                                fontWeight: 'bold'
+                            }
+                        },
+                        data: [
+                            {value: 40, name: '新闻网站', itemStyle: {color: '#1E9FFF'}},
+                            {value: 25, name: '微博', itemStyle: {color: '#FF5722'}},
+                            {value: 20, name: '微信公众号', itemStyle: {color: '#5FB878'}},
+                            {value: 15, name: '论坛', itemStyle: {color: '#FFB800'}}
+                        ]
+                    }
+                ]
+            };
+            sourceChart.setOption(sourceOption);
+            
+            // 响应式处理
+            window.addEventListener('resize', function(){
+                trendChart.resize();
+                sentimentChart.resize();
+                sourceChart.resize();
+            });
+            
+            // 欢迎提示
+            layer.msg('欢迎回来，{{ session.get("username") }}！', {
+                icon: 6,
+                time: 2000
+            });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,122 @@
+2025-12-03 21:17:20,931 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.24.88.56:5000
+2025-12-03 21:17:20,931 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-03 21:17:20,932 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:17:21,612 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:17:21,624 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:22:53,775 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:22:53] "[32mGET / HTTP/1.1[0m" 302 -
+2025-12-03 21:22:53,782 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:22:53] "GET /login HTTP/1.1" 200 -
+2025-12-03 21:22:54,019 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:22:54] "[33mGET /static/layui-v2.13.2/css/layui.css HTTP/1.1[0m" 404 -
+2025-12-03 21:22:54,144 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:22:54] "[33mGET /static/layui-v2.13.2/layui.js HTTP/1.1[0m" 404 -
+2025-12-03 21:22:54,467 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:22:54] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-03 21:23:07,600 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:07] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2025-12-03 21:23:08,152 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:08] "GET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-12-03 21:23:08,273 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:08] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-12-03 21:23:08,615 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:08] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=gJPeMfGVZCvpPHq0uGn8 HTTP/1.1" 200 -
+2025-12-03 21:23:08,875 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:08] "GET /login?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-12-03 21:23:11,233 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:11] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2025-12-03 21:23:11,529 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:11] "[36mGET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-12-03 21:23:11,581 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:11] "[36mGET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-12-03 21:23:11,924 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:11] "[36mGET /login?__debugger__=yes&cmd=resource&f=console.png&s=gJPeMfGVZCvpPHq0uGn8 HTTP/1.1[0m" 304 -
+2025-12-03 21:23:12,190 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:23:12] "[36mGET /login?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-12-03 21:24:25,358 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:24:25] "GET /login HTTP/1.1" 200 -
+2025-12-03 21:24:25,423 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:24:25] "[33mGET /static/layui-v2.13.2/css/layui.css HTTP/1.1[0m" 404 -
+2025-12-03 21:24:25,429 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:24:25] "[33mGET /static/layui-v2.13.2/layui.js HTTP/1.1[0m" 404 -
+2025-12-03 21:24:45,464 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:24:45] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2025-12-03 21:24:45,492 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:24:45] "[36mGET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-12-03 21:24:45,498 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:24:45] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-12-03 21:24:45,523 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:24:45] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=gJPeMfGVZCvpPHq0uGn8 HTTP/1.1" 200 -
+2025-12-03 21:24:53,295 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.24.88.56:5000
+2025-12-03 21:24:53,295 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-03 21:24:53,297 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:24:54,119 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:24:54,125 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:26:20,872 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.24.88.56:5000
+2025-12-03 21:26:20,872 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-03 21:26:20,873 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:26:21,530 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:26:21,538 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:26:59,779 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:26:59] "[32mGET / HTTP/1.1[0m" 302 -
+2025-12-03 21:26:59,783 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:26:59] "GET /login HTTP/1.1" 200 -
+2025-12-03 21:27:00,038 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:27:00] "[33mGET /static/layui-v2.13.2/css/layui.css HTTP/1.1[0m" 404 -
+2025-12-03 21:27:00,134 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:27:00] "[33mGET /static/layui-v2.13.2/layui.js HTTP/1.1[0m" 404 -
+2025-12-03 21:27:14,705 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:27:14] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2025-12-03 21:27:14,727 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:27:14] "[36mGET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-12-03 21:27:14,963 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:27:14] "[36mGET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-12-03 21:27:15,294 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:27:15] "[36mGET /login?__debugger__=yes&cmd=resource&f=console.png&s=gJPeMfGVZCvpPHq0uGn8 HTTP/1.1[0m" 304 -
+2025-12-03 21:28:19,586 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.24.88.56:5000
+2025-12-03 21:28:19,586 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-03 21:28:19,591 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:28:20,339 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:28:20,345 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:28:48,843 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.24.88.56:5000
+2025-12-03 21:28:48,843 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-03 21:28:48,844 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:28:49,609 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:28:49,617 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:29:25,374 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.24.88.56:5000
+2025-12-03 21:29:25,374 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-03 21:29:25,375 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:29:26,146 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:29:26,152 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:30:36,731 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.24.88.56:5000
+2025-12-03 21:30:36,731 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-03 21:30:36,731 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:30:37,466 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:30:37,473 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:30:43,483 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:43] "[32mGET /?ide_webview_request_time=1764768643161 HTTP/1.1[0m" 302 -
+2025-12-03 21:30:43,750 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:43] "GET /login HTTP/1.1" 200 -
+2025-12-03 21:30:43,800 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:43] "[33mGET /static/layui-v2.13.2/css/layui.css HTTP/1.1[0m" 404 -
+2025-12-03 21:30:44,065 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:44] "[33mGET /static/layui-v2.13.2/layui.js HTTP/1.1[0m" 404 -
+2025-12-03 21:30:44,079 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:44] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2025-12-03 21:30:50,194 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:50] "[32mGET / HTTP/1.1[0m" 302 -
+2025-12-03 21:30:50,198 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:50] "GET /login HTTP/1.1" 200 -
+2025-12-03 21:30:50,445 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:50] "[33mGET /static/layui-v2.13.2/css/layui.css HTTP/1.1[0m" 404 -
+2025-12-03 21:30:50,553 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:30:50] "[33mGET /static/layui-v2.13.2/layui.js HTTP/1.1[0m" 404 -
+2025-12-03 21:31:03,171 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:03] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2025-12-03 21:31:03,461 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:03] "[36mGET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-12-03 21:31:03,696 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:03] "[36mGET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-12-03 21:31:04,032 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:04] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=7s2aXuQNMspIRgSGp5SD HTTP/1.1" 200 -
+2025-12-03 21:31:33,686 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.24.88.56:5000
+2025-12-03 21:31:33,686 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-12-03 21:31:33,688 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:31:34,459 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:31:34,472 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:31:35,926 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:35] "[35m[1mPOST /login HTTP/1.1[0m" 500 -
+2025-12-03 21:31:36,187 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:36] "GET /login?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-12-03 21:31:36,236 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:36] "GET /login?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-12-03 21:31:36,257 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:36] "GET /login?__debugger__=yes&cmd=resource&f=console.png&s=7s2aXuQNMspIRgSGp5SD HTTP/1.1" 200 -
+2025-12-03 21:31:36,577 - werkzeug - INFO - 127.0.0.1 - - [03/Dec/2025 21:31:36] "[33mGET /@vite/client HTTP/1.1[0m" 404 -
+2025-12-03 21:32:06,962 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lenovo\\Documents\\trae_projects\\project2\\run.py', reloading
+2025-12-03 21:32:06,985 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lenovo\\Documents\\trae_projects\\project2\\run.py', reloading
+2025-12-03 21:32:07,108 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:32:07,119 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:32:07,904 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:32:07,913 - werkzeug - INFO -  * Debugger PIN: 143-474-269
+2025-12-03 21:36:40,847 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lenovo\\Documents\\trae_projects\\project2\\app\\__init__.py', reloading
+2025-12-03 21:36:41,000 - werkzeug - INFO -  * Restarting with stat
+2025-12-03 21:36:41,740 - werkzeug - WARNING -  * Debugger is active!
+2025-12-03 21:36:41,747 - werkzeug - INFO -  * Debugger PIN: 143-474-269

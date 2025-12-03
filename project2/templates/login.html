@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政企智能舆情分析报告生成智能体应用系统 - 登录</title>
+    <!-- 引入layui CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='layui-v2.13.2/layui/css/layui.css') }}">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            display: flex;
+        }
+        
+        .left-panel {
+            width: 50%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 40px;
+        }
+        
+        .right-panel {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .login-box {
+            width: 350px;
+            padding: 30px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #333;
+        }
+        
+        .login-subtitle {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        
+        .captcha-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .captcha-group input {
+            flex: 1;
+        }
+        
+        .captcha-image {
+            width: 100px;
+            height: 40px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .remember-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .login-btn:hover {
+            background: #2980b9;
+        }
+        
+        /* 错误提示样式 */
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="left-panel">
+        <div class="logo">
+            <i class="layui-icon layui-icon-data"></i>
+            政企智能舆情分析报告生成智能体应用系统
+        </div>
+        <div class="title">数据驱动决策，科技赋能政务</div>
+        <div class="subtitle">整合政务数据资源，构建智能分析平台，为决策提供数据支撑，提升政务服务效率与质量。</div>
+        
+        <div style="width: 80%; height: 200px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 20px; margin-bottom: 40px;">
+            <div style="font-size: 14px; margin-bottom: 15px;">政务数据概览</div>
+            <div style="display: flex; align-items: center; justify-content: space-between; height: 120px;">
+                <!-- 这里可以放置图表，暂时用占位符 -->
+                <div style="flex: 1; text-align: center;">
+                    <div style="font-size: 28px; font-weight: bold;">98.7%</div>
+                    <div style="font-size: 12px; opacity: 0.8;">数据准确率</div>
+                </div>
+                <div style="flex: 1; text-align: center;">
+                    <div style="font-size: 28px; font-weight: bold;">92.5%</div>
+                    <div style="font-size: 12px; opacity: 0.8;">处理效率</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="right-panel">
+        <div class="login-box">
+            <div class="login-title">用户登录</div>
+            <div class="login-subtitle">请输入您的账号和密码登录系统</div>
+            
+            <!-- 显示错误信息 -->
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="error-message">
+                        {{ messages[0] }}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            
+            <form method="POST">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" name="username" required placeholder="请输入用户名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" required placeholder="请输入密码">
+                </div>
+                
+                <div class="form-group">
+                    <label for="captcha">验证码</label>
+                    <div class="captcha-group">
+                        <input type="text" id="captcha" name="captcha" required placeholder="请输入验证码">
+                        <div class="captcha-image">验证码图片</div>
+                    </div>
+                </div>
+                
+                <div class="remember-group">
+                    <div>
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">记住我</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn">登录系统 →</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- 引入layui JS -->
+    <script src="{{ url_for('static', filename='layui-v2.13.2/layui/layui.js') }}"></script>
+</body>
+</html>
